@@ -43,6 +43,7 @@ const UI = {
 
   start(game) {
     this.game = game; this.pending = null; this.msg = ''; this.seen = new Set();
+    this.turnKey = ''; this.deadline = 0; this.clockEnd = 0; this.voting = false;
     $('#menu').classList.add('hidden'); $('#game').classList.remove('hidden');
     this.closeModal(); $('#played').innerHTML = '';
     game.onEvent = (type, data) => this.onEvent(game, type, data);
@@ -95,12 +96,13 @@ const UI = {
       <div class="brand"><img class="avimg" src="assets/misc/avatar.webp" alt="">Capybar</div>
       <div class="round">Round <b>${Math.max(1, G.round)}</b> / ${MAX_ROUNDS}${G.finalRound ? ' · <b class="warn">final round</b>' : ''}</div>
       <div class="tb-btns">
-        <button class="tbtn" data-ui="speed">${this.speed < 1 ? '⏩ Fast' : '▶ Normal'}</button>
-        <button class="tbtn" data-ui="log">📜 Log</button>
-        <button class="tbtn" data-ui="rules">❔ Rules</button>
-        <button class="tbtn" data-ui="menu">✕ Quit</button>
+        <button class="tbtn" data-ui="speed" title="Game speed">${this.speed < 1 ? '⏩<span class="lb"> Fast</span>' : '▶<span class="lb"> Normal</span>'}</button>
+        <button class="tbtn" data-ui="log" title="Log">📜<span class="lb"> Log</span></button>
+        <button class="tbtn" data-ui="rules" title="Rules">❔<span class="lb"> Rules</span></button>
+        <button class="tbtn" data-ui="menu" title="Quit">✕<span class="lb"> Quit</span></button>
       </div>`;
 
+    $('#opps').dataset.n = G.players.length - 1;
     $('#opps').innerHTML = G.players.filter(p => p.idx !== this.me).map(p => {
       const s = G.score(p.idx);
       return `<div class="opp${G.current === p.idx ? ' active' : ''}${pickPl.has(p.idx) ? ' pick' : ''}" data-pi="${p.idx}">
@@ -237,8 +239,8 @@ const UI = {
   timed(promise, secs, fallback) {
     if (Tut.on) return promise;
     this.clockEnd = Date.now() + secs * 1000; this.voting = true;
-    let t;
-    const late = new Promise(r => { t = setTimeout(async () => { this.closeModal(); r(await fallback()); }, secs * 1000); });
+    let t; const g = this.game;
+    const late = new Promise(r => { t = setTimeout(async () => { if (this.game !== g) return; this.closeModal(); r(await fallback()); }, secs * 1000); });
     return Promise.race([promise, late]).finally(() => { clearTimeout(t); this.voting = false; this.clockEnd = 0; });
   },
   tick() {

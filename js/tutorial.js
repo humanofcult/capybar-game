@@ -10,6 +10,7 @@ const Tut = {
   allow(a) { return !this.restrict || this.restrict(a); },
 
   show(text, sel, withNext) {
+    if (!this.on) return;
     this.sel = sel || null;
     $('#tut').className = withNext ? 'info' : 'task';
     $('#tut-bubble').innerHTML = `<div class="tb-capy"><img src="assets/misc/avatar.webp" alt=""></div><div class="tb-body"><div class="tb-text">${text}</div>
@@ -18,12 +19,13 @@ const Tut = {
     this.reposition();
   },
   info(text, sel) {
+    if (!this.on) return Promise.resolve();
     return new Promise(res => {
       this._res = res; this.show(text, sel, true);
       $('#tut-next').onclick = () => { this._res = null; this.hide(); res(); };
     });
   },
-  task(text, sel, restrict, next) { this.restrict = restrict; this.next = next; this.show(text, sel, false); },
+  task(text, sel, restrict, next) { if (!this.on) return; this.restrict = restrict; this.next = next; this.show(text, sel, false); },
 
   reposition() {
     if (!this.on || $('#tut').classList.contains('hidden')) return;
@@ -54,7 +56,7 @@ const Tut = {
           await this.info('<b>Welcome to Capybar!</b><br>You run a table in a bar full of capybaras. Invite the most interesting guests and score the most points (<b class="st">★</b>) before the bar closes.');
           await this.info('This is <b>your table</b>. It seats 6 capybaras. You start with one regular: the Resident, worth 1 <b class="st">★</b>.', '#my-table');
           await this.info('<b>Drinks</b> are the currency. You start with 3 and gain 1 at the start of each turn.', '#my-drinks');
-          await this.info('This is <b>the Bar</b>: six capybaras anyone can invite. The amber coin is the cost, the dark badge is the points. Hover a card to read it in full.', '.bar-slots');
+          await this.info('This is <b>the Bar</b>: six capybaras anyone can invite. The amber coin is the cost, the dark badge is the points. ' + (matchMedia('(hover: none)').matches ? 'Hold' : 'Hover') + ' a card to read it in full.', '.bar-slots');
         }
         const s = slotOf('guitarist');
         if (can(s)) this.task('Each turn you take <b>one main action</b>. Let\'s invite a guest: click the <b>Guitarist</b> (2 Drinks).', `.barslot[data-slot="${s}"]`, a => a.type === 'invite' && a.slot === s, 1);
