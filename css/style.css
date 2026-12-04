@@ -122,6 +122,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .art svg { position: absolute; left: 14%; bottom: -8%; width: 72%; height: auto; }
 .art-emoji { position: absolute; right: .25em; top: .1em; font-size: 2.3em; line-height: 1; filter: drop-shadow(0 .05em .08em rgba(0, 0, 0, .45)); }
 .art-img { position: absolute; inset: 0; background-size: cover; background-position: center 24%; }
+.act-art .art-img { background-position: center 65%; } /* action props sit on the floor */
 .act-art { background: radial-gradient(circle at 50% 40%, #a9483a, #4b1712); } .art-big { position: absolute; inset: 0; display: grid; place-items: center; font-size: 3.6em; filter: drop-shadow(0 .06em .1em rgba(0, 0, 0, .5)); }
 .c-type { flex: none; text-align: center; font-size: .6em; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--tc, #7a2f2a); border-radius: 999px; padding: .15em 0; }
 .c-text { flex: 1; min-height: 0; overflow: hidden; font-size: .72em; line-height: 1.18; text-align: center; font-weight: 500; display: flex; align-items: center; justify-content: center; }
