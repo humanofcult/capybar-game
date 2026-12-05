@@ -9,7 +9,7 @@ const rich = t => esc(t).replace(/★/g, '<b class="st">★</b>');
 
 function artHTML(kind, id, emoji) {
   const has = ART[kind] && ART[kind].includes(id);
-  const img = has ? `<div class="art-img" style="background-image:url(assets/${kind}/${id}.webp?v=3)"></div>` : '';
+  const img = has ? `<div class="art-img" style="background-image:url(assets/${kind}/${id}.webp?v=4)"></div>` : '';
   if (kind === 'capy') return `<div class="art"><svg viewBox="0 0 100 100"><use href="#capy"/></svg><span class="art-emoji">${emoji}</span>${img}</div>`;
   return `<div class="art act-art"><span class="art-big">${emoji}</span>${img}</div>`;
 }
