@@ -93,7 +93,7 @@ const UI = {
     };
 
     $('#topbar').innerHTML = `
-      <div class="brand"><img class="avimg" src="assets/misc/avatar.webp" alt="">Capybar</div>
+      <div class="brand"><img class="avimg" src="assets/misc/avatar.webp?v=2" alt="">Capybar</div>
       <div class="round">Round <b>${Math.max(1, G.round)}</b> / ${MAX_ROUNDS}${G.finalRound ? ' · <b class="warn">final round</b>' : ''}</div>
       <div class="tb-btns">
         <button class="tbtn" data-ui="speed" title="Game speed">${this.speed < 1 ? '⏩<span class="lb"> Fast</span>' : '▶<span class="lb"> Normal</span>'}</button>

@@ -2,14 +2,14 @@
 // Capybar v0.1 card data. Everything here is tunable: costs, points, copies, text.
 
 const TYPES = {
-  local:    { name: 'Local',    icon: '🏠', color: '#b9824a' },
-  musician: { name: 'Musician', icon: '🎵', color: '#d2504a' },
-  sport:    { name: 'Sport',    icon: '🏅', color: '#3f9d63' },
-  social:   { name: 'Social',   icon: '💬', color: '#df8a35' },
-  pro:      { name: 'Pro',      icon: '💼', color: '#56789f' },
-  tech:     { name: 'Tech',     icon: '⚙️', color: '#2f9fb1' },
-  mystic:   { name: 'Mystic',   icon: '🔮', color: '#8658be' },
-  star:     { name: 'Star',     icon: '⭐', color: '#cf9f1f' },
+  local:    { name: 'Local',    icon: '🏠', color: '#c09a78' },
+  musician: { name: 'Musician', icon: '🎵', color: '#dd8d7e' },
+  sport:    { name: 'Sport',    icon: '🏅', color: '#93b890' },
+  social:   { name: 'Social',   icon: '💬', color: '#e0ad70' },
+  pro:      { name: 'Pro',      icon: '💼', color: '#9aaec4' },
+  tech:     { name: 'Tech',     icon: '⚙️', color: '#8fbcc0' },
+  mystic:   { name: 'Mystic',   icon: '🔮', color: '#b0a0c4' },
+  star:     { name: 'Star',     icon: '⭐', color: '#d9bb62' },
 };
 
 // inv: has an "on invite" ability. util: extra worth to bots beyond points. econ: util fades late.

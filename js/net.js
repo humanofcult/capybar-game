@@ -6,7 +6,7 @@
 const ROOM_PREFIX = 'capybar-';
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const FRIEND_AV = ['🍋', '🍇', '🍒', '🍓'];
-const SELF_AV = '<img class="avimg" src="assets/misc/avatar.webp" alt="">';
+const SELF_AV = '<img class="avimg" src="assets/misc/avatar.webp?v=2" alt="">';
 
 class RemoteAgent {
   constructor(conn) { this.conn = conn; this.n = 0; this.pend = new Map(); this.dead = false; }
